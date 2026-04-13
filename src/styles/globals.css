@@ -1,0 +1,362 @@
+/* ── Reset ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Tokens ──────────────────────────────────────────────────────────── */
+:root {
+  --bg:        #0b0d12;
+  --bg-card:   #10121a;
+  --bg-card-2: #13151e;
+  --bg-input:  #13151e;
+  --border:    #1c1f2e;
+  --border-2:  #252838;
+  --text-hi:   #e2dfd6;
+  --text-mid:  #c8c4ba;
+  --text-lo:   #6a6d7e;
+  --text-dim:  #3e4155;
+  --text-faint:#1e2132;
+  --red:       #d9503a;
+  --red-bg:    #28100c;
+  --green:     #3d9e72;
+  --green-bg:  #0c1c12;
+  --ac:        #c9a84c; /* overridden per-brand via inline style */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --transition: 150ms cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-hi);
+  min-height: 100vh;
+}
+
+/* ── Typography helpers ──────────────────────────────────────────────── */
+.font-display { font-family: 'Syne', sans-serif; }
+.font-mono    { font-family: 'IBM Plex Mono', monospace; }
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 36px 20px 100px;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+/* ── Form controls ───────────────────────────────────────────────────── */
+.input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-2);
+  color: var(--text-hi);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.input:focus {
+  border-color: var(--ac);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 12%, transparent);
+}
+.input::placeholder { color: var(--text-dim); }
+
+.label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  letter-spacing: .1em;
+  display: block;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────── */
+.btn {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: .05em;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all var(--transition);
+}
+.btn:active:not(:disabled) { transform: scale(.98); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--ac);
+  color: #0b0d12;
+  padding: 13px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  width: 100%;
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-primary.loading {
+  background: #161820;
+  color: var(--text-dim);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border-2) !important;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  letter-spacing: .05em;
+}
+.btn-ghost:hover { color: var(--text-lo); border-color: var(--text-dim) !important; }
+
+.btn-accent-outline {
+  background: transparent;
+  color: var(--ac);
+  border: 1px solid color-mix(in srgb, var(--ac) 30%, transparent) !important;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+.btn-accent-outline:hover { background: color-mix(in srgb, var(--ac) 8%, transparent); }
+
+.btn-success-outline {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent) !important;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+
+/* ── Badge ───────────────────────────────────────────────────────────── */
+.badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: .06em;
+}
+
+/* ── Toggle ──────────────────────────────────────────────────────────── */
+.toggle {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .2s;
+  position: relative;
+  flex-shrink: 0;
+  border: none;
+  outline: none;
+}
+.toggle-dot {
+  position: absolute;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left .18s;
+  pointer-events: none;
+}
+
+/* ── Color swatches ──────────────────────────────────────────────────── */
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all .14s;
+  flex-shrink: 0;
+}
+.swatch.selected {
+  border-color: #fff;
+  transform: scale(1.18);
+}
+
+/* ── Drawer ──────────────────────────────────────────────────────────── */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 300px;
+  background: #0f111a;
+  border-left: 1px solid var(--border-2);
+  z-index: 200;
+  transform: translateX(100%);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto;
+  padding: 24px 20px;
+}
+.drawer.open { transform: translateX(0); }
+
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 199;
+  animation: fade .2s ease;
+}
+
+/* ── Modal ───────────────────────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fade .2s ease;
+  padding: 20px;
+}
+.modal-box {
+  background: #0f111a;
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  animation: slide-up .25s ease both;
+}
+
+/* ── Skeleton ─────────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #161820 25%, #1e2030 50%, #161820 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.3s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Toast ────────────────────────────────────────────────────────────── */
+.toast-stack {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+  animation: toast-in .25s ease both;
+  pointer-events: all;
+}
+.toast.success { background: #0c1c12; color: var(--green); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+.toast.error   { background: var(--red-bg); color: var(--red); border-color: color-mix(in srgb, var(--red) 30%, transparent); }
+.toast.info    { background: var(--bg-card-2); color: var(--text-lo); border-color: var(--border-2); }
+
+/* ── Animations ───────────────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1 }
+  50%       { opacity: .2 }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(14px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+@keyframes fade {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0 }
+  100% { background-position: -200% 0 }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(16px) }
+  to   { opacity: 1; transform: translateX(0) }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(10px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+
+.reveal-1 { animation: reveal .3s ease both; }
+.reveal-2 { animation: reveal .3s .07s ease both; }
+.reveal-3 { animation: reveal .3s .14s ease both; }
+.reveal-4 { animation: reveal .3s .21s ease both; }
+
+/* ── Tabs ─────────────────────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  gap: 3px;
+  background: #0e1018;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex: 1 0 auto;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .06em;
+  border: none;
+  padding: 9px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition);
+  outline: none;
+  color: var(--text-dim);
+  background: transparent;
+}
+.tab-btn:hover:not(.active) { color: var(--text-lo); }
+.tab-btn.active { color: #0b0d12; }
+
+/* ── Progress bar ─────────────────────────────────────────────────────── */
+.progress-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width .3s, background .3s;
+}
+
+/* ── Grid helpers ─────────────────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.grid-2-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+@media (max-width: 600px) {
+  .grid-2       { grid-template-columns: 1fr; }
+  .grid-2-mobile { grid-template-columns: 1fr; }
+  .container    { padding: 20px 14px 80px; }
+  .drawer       { width: 100%; }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #252838; border-radius: 10px; }

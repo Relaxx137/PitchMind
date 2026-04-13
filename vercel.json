@@ -1,0 +1,7 @@
+{
+  "crons": [
+    { "path": "/api/cron/refresh-briefs", "schedule": "0 2 * * 0" },
+    { "path": "/api/cron/send-emails",    "schedule": "0 9 * * *" },
+    { "path": "/api/cron/reset-usage",    "schedule": "0 0 1 * *" }
+  ]
+}
